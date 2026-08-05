@@ -1,4 +1,4 @@
-import { SEED, xxh32 } from "./xxh32.js";
+import { SEED, xxh32 } from './xxh32.js';
 
 const PRIME32_1 = 0x9e3779b1;
 const PRIME32_2 = 0x85ebca77;
@@ -95,11 +95,9 @@ export function xxh32_v8(
   return xxh32(input, beg, end);
 }
 
-export function createXxh32_v8(tierShaping = 16_384): (
-  input: Uint8Array,
-  beg: number,
-  end: number,
-) => number {
+export function createXxh32_v8(
+  tierShaping = 16_384,
+): (input: Uint8Array, beg: number, end: number) => number {
   // Warm up xxh32_u32_LE with a small aligned input so TurboFan
   // compiles it before the first real call. The Uint32Array view
   // allocated inside xxh32_u32_LE must be elided by EA to avoid
