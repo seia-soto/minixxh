@@ -1,6 +1,6 @@
 {
   "name": "minixxh",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "xxHash in Javascript",
   "type": "module",
   "exports": {
@@ -15,13 +15,17 @@
     "./xxh32d64": {
       "types": "./out/xxh32d64.d.ts",
       "import": "./out/xxh32d64.js"
+    },
+    "./xxh32_v8": {
+      "types": "./out/xxh32_v8.d.ts",
+      "import": "./out/xxh32_v8.js"
     }
   },
   "scripts": {
     "bench": "pnpm bench:xxh32 && pnpm bench:xxh32d64",
     "bench:xxh32": "node --import=tsimp bench/xxh32.ts",
     "bench:xxh32d64": "node --import=tsimp bench/xxh32d64.ts",
-    "build": "tsc --project tsconfig.json",
+    "build": "tsc --project tsconfig.build.json",
     "format": "prettier . --check --log-level error",
     "lint": "eslint src test bench eslint.config.js",
     "prepack": "pnpm lint && pnpm format && pnpm test && pnpm build",
