@@ -1,26 +1,30 @@
-import XXH from 'xxhashjs';
 import xxhash from 'xxhash-wasm';
 
 import { SEED, xxh32 } from '../src/xxh32.js';
+import {
+  createXxh32_v8,
+  xxh32_u32_LE,
+} from '../src/xxh32_v8.js';
 import { CASES, createInput, runBench } from './runner.js';
 
 const { h32Raw } = await xxhash();
+const xxh32_v8 = createXxh32_v8();
 
 for (const benchCase of CASES) {
   const input = createInput(benchCase.size);
-  const buffer = Buffer.from(
-    input.buffer,
-    input.byteOffset,
-    input.byteLength,
-  );
 
   const expected = xxh32(input, 0, input.length) >>> 0;
+  const v8Hash = xxh32_v8(input, 0, input.length) >>> 0;
+  const u32Hash = xxh32_u32_LE(input, 0, input.length) >>> 0;
   const wasmHash = h32Raw(input, SEED) >>> 0;
-  const xxhashjsHash = XXH.h32(buffer, SEED).toNumber() >>> 0;
 
-  if (wasmHash !== expected || xxhashjsHash !== expected) {
+  if (
+    wasmHash !== expected ||
+    v8Hash !== expected ||
+    u32Hash !== expected
+  ) {
     throw new Error(
-      `hash mismatch: minixxh=${expected}, xxhash-wasm=${wasmHash}, xxhashjs=${xxhashjsHash}`,
+      `hash mismatch: expected=${expected}, xxhash-wasm=${wasmHash}, v8=${v8Hash}, u32=${u32Hash}`,
     );
   }
 
@@ -38,16 +42,24 @@ for (const benchCase of CASES) {
 
   runBench(
     {
-      name: 'xxhash-wasm',
-      hash: () => h32Raw(input, SEED) >>> 0,
+      name: 'minixxh-v8',
+      hash: () => xxh32_v8(input, 0, input.length) >>> 0,
     },
     benchCase,
   );
 
   runBench(
     {
-      name: 'xxhashjs',
-      hash: () => XXH.h32(buffer, SEED).toNumber() >>> 0,
+      name: 'minixxh-u32le',
+      hash: () => xxh32_u32_LE(input, 0, input.length) >>> 0,
+    },
+    benchCase,
+  );
+
+  runBench(
+    {
+      name: 'xxhash-wasm',
+      hash: () => h32Raw(input, SEED) >>> 0,
     },
     benchCase,
   );
