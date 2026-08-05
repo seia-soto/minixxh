@@ -129,7 +129,11 @@ B >.. . Consider using normal `xxh32` function if you have a lot
 of small data to process.
 
 ```javascript
-import { xxh32_u32_LE, xxh32_v8, createXxh32_v8 } from 'minixxh/xxh32_v8';
+import {
+  xxh32_u32_LE,
+  xxh32_v8,
+  createXxh32_v8,
+} from 'minixxh/xxh32_v8';
 
 const input = new TextEncoder().encode('abcd');
 
