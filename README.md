@@ -118,7 +118,7 @@ its JIT compiler, and unfortunately it's not deterministic. As
 mentioned in the benchmark section at the top of this page, the
 numbers in the benchmark are not very likely consistent in the
 production environment. Considering that you already have recent
-versionso of node or Chromium runtime, it might be easier to
+versions of node or Chromium runtime, it might be easier to
 depend on `xxhash-wasm` package for more consistent performance.
 This approach still has a clear benefit of not depending on
 externals but I cannot tell how accurate tier shaping would work
